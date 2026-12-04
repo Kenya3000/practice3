@@ -1,47 +1,36 @@
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class Main {
-    public static List<String> topNWords(String text, int n) {
-        if (text == null || text.isBlank() || n <= 0) {
-            return List.of();
-        }
 
-        Map<String, Integer> freq = new HashMap<>();
-        StringBuilder current = new StringBuilder();
+    public static List<String> top(String text, int n) {
+        Map<String, Integer> map = new HashMap<>();
 
-        for (char c : text.toLowerCase().toCharArray()) {
-            if (Character.isLetterOrDigit(c)) {
-                current.append(c);
-            } else {
-                if (current.length() > 0) {
-                    String word = current.toString();
-                    freq.put(word, freq.getOrDefault(word, 0) + 1);
-                    current.setLength(0);
-                }
+        String[] wordsArray = text.toLowerCase().split("\\W+");
+
+        for (String w : wordsArray) {
+            if (!w.isEmpty()) {
+                int count = map.getOrDefault(w, 0) + 1;
+                map.put(w, count);
             }
         }
-        if (current.length() > 0) {
-            String word = current.toString();
-            freq.put(word, freq.getOrDefault(word, 0) + 1);
-        }
 
-        List<Map.Entry<String, Integer>> entries = new ArrayList<>(freq.entrySet());
-        entries.sort((a, b) -> {
-            int cmp = Integer.compare(b.getValue(), a.getValue());
-            return cmp != 0 ? cmp : a.getKey().compareTo(b.getKey());
+        List<String> words = new ArrayList<>(map.keySet());
+
+        words.sort((a, b) -> {
+            int countA = map.get(a);
+            int countB = map.get(b);
+            return countB - countA;
         });
 
-        List<String> result = new ArrayList<>();
-        for (int i = 0; i < Math.min(n, entries.size()); i++) {
-            result.add(entries.get(i).getKey());
-        }
-        return result;
+        int limit = Math.min(n, words.size());
+        return words.subList(0, limit);
     }
 
     public static void main(String[] args) {
-        String text = "java is great java is powerful " +
-                      "python is great too but java is java";
-        int N = 3;
-        System.out.println(topNWords(text, N));
+        String text = "java is great java is powerful python is great too but java is java";
+        System.out.println(top(text, 3));
     }
 }
