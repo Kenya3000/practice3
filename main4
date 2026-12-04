@@ -1,57 +1,50 @@
 import java.util.ArrayList;
 import java.util.List;
 
-public class main {
+public class Main {
     public static void main(String[] args) {
         List<Integer> numbers = new ArrayList<>(List.of(4, 2, 7, 2, 9, 4, 1, 7, 3, 9));
-
         System.out.println("Исходный список: " + numbers);
 
-        List<Integer> unique = new ArrayList<>();
-        for (int i = 0; i < numbers.size(); i++) {
-            int current = numbers.get(i);
-            if (!unique.contains(current)) {
-                unique.add(current);
+        List<Integer> uniqueNumbers = new ArrayList<>();
+        for (int num : numbers) {
+            if (!uniqueNumbers.contains(num)) {
+                uniqueNumbers.add(num);
             }
         }
+        System.out.println("Список уникальных элементов: " + uniqueNumbers);
 
-        System.out.println("Уникальные элементы: " + unique);
-
-        for (int i = 0; i < unique.size(); i++) {
-            int current = unique.get(i);
+        System.out.println("Частота элементов:");
+        for (int uniqueNum : uniqueNumbers) {
             int count = 0;
-            for (int j = 0; j < numbers.size(); j++) {
-                if (numbers.get(j) == current) {
+            for (int num : numbers) {
+                if (num == uniqueNum) {
                     count++;
                 }
             }
-            if (count == 2 || count == 3 || count == 4) {
-                System.out.println(current + " - " + count + " раза");
-            } else {
-                System.out.println(current + " - " + count + " раз");
-            }
+            System.out.println(uniqueNum + " - " + count + " раза");
         }
 
-        int max = numbers.get(0);
         int min = numbers.get(0);
-        for (int i = 1; i < numbers.size(); i++) {
-            if (numbers.get(i) > max) {
-                max = numbers.get(i);
+        int max = numbers.get(0);
+        for (int num : numbers) {
+            if (num > max) {
+                max = num;
             }
-            if (numbers.get(i) < min) {
-                min = numbers.get(i);
+            if (num < min) {
+                min = num;
             }
         }
-        System.out.println("Максимум: " + max);
-        System.out.println("Минимум: " + min);
+        System.out.println("Максимальный элемент: " + max);
+        System.out.println("Минимальный элемент: " + min);
 
         int sum = 0;
-        for (int i = 0; i < numbers.size(); i++) {
-            sum = sum + numbers.get(i);
+        for (int num : numbers) {
+            sum += num;
         }
-        double avg = (double) sum / numbers.size();
-        System.out.println("Сумма: " + sum);
-        System.out.println("Среднее: " + avg);
+        double average = (double) sum / numbers.size();
+
+        System.out.println("Сумма всех элементов: " + sum);
+        System.out.println("Среднее арифметическое: " + average);
     }
 }
-
